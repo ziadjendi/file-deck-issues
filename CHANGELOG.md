@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.1
+
+- Settings can now be different for each folder in a window with several folders.
+- The library that cleans SVGs has a security fix for crafted CSS.
+
 ## 0.5.0
 
 - Check a JSON or MongoDB document against a type, query or mutation of a GraphQL schema: missing and null fields, wrong
