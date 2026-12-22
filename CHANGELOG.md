@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0
+
+- CSV, TSV and Excel files as a table: find by text or regex, sort, column summary, sheets, formulas, and a list of
+  rows that do not look right.
+- Color the same values in a column, step through them, show only duplicates, and find duplicate rows.
+- Format a column or a row as dates and times, numbers, currencies, UUIDs, text, encoded values, or yes and no. The file
+  is never changed.
+- Copy as CSV, JSON or Markdown, or save what you see as a new CSV.
+- CSV opens as text; press Cmd+Shift+V or Ctrl+Shift+V for the table. To keep Excel files out of File Deck, turn off
+  `fileDeck.excel`.
+
 ## 0.3.0
 
 - PDFs open in File Deck: all pages in one scroll, small pages and table of contents at the side, zoom, fit, rotate

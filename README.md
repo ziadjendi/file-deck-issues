@@ -1,9 +1,10 @@
 <p align="center"><img src="images/icon.png" width="96" alt="File Deck icon"></p>
 
-# File Deck: PDF, SVG, JSON Diff, Images and QR Codes
+# File Deck: CSV, Excel, PDF, SVG, JSON Diff and QR Codes
 
-Opens PDF, SVG, JSON and image files in a view that is useful for the file, and lets you act on it: search a PDF,
-clean an SVG, filter a large JSON file, compare two of them, read a QR code. Fast, offline, and no setup.
+Opens CSV, Excel, PDF, SVG, JSON and image files in a view that is useful for the file, and lets you act on it: find
+duplicates in a table, search a PDF, clean an SVG, filter a large JSON file, compare two of them, read a QR code.
+Fast, offline, and no setup.
 
 This repository is the home of the extension: report problems, suggest ideas and ask questions here.
 The source code is not public at the moment.
@@ -12,15 +13,44 @@ The source code is not public at the moment.
 
 ## How to open it
 
-- **SVG and JSON** open the way they did before. Press **Cmd+Shift+V** (Ctrl+Shift+V on Windows and Linux),
+- **CSV, SVG and JSON** open the way they did before. Press **Cmd+Shift+V** (Ctrl+Shift+V on Windows and Linux),
   or **Open in File Deck** at the top right of the editor, to switch to File Deck. Press it again to go to the
   text. Cursor keeps this button in the **…** menu.
 - **PDFs** open in File Deck directly. To turn this off, set `fileDeck.pdf` to `false`.
+- **Excel files** (`.xlsx`, `.xlsm`) open in File Deck directly. To turn this off, set `fileDeck.excel` to `false`. If
+  another Excel extension is installed, the editor may open that one first: press **Configure Default** in its
+  message, or right-click the file, choose **Open With…**, then **File Deck: Excel**.
 - **Images** (PNG, JPG, GIF, WebP, ICO, BMP) open in File Deck directly. The first time, the editor asks which
   image view to use: choose **Keep File Deck: Image**. To keep the built-in preview, turn off `fileDeck.images`.
 
-To open SVG or JSON in File Deck every time, right-click a file, choose **Open With…**, then **Configure
+To open CSV, SVG or JSON in File Deck every time, right-click a file, choose **Open With…**, then **Configure
 default editor**.
+
+## CSV and Excel
+
+![A CSV file with the same values in the same color](images/screenshot-table.png)
+
+Works with `.csv`, `.tsv`, `.tab`, `.psv`, `.xlsx` and `.xlsm`. The file itself is never changed.
+
+- **Table** with row numbers, column names that stay in view, and columns you can resize. The separator is found for
+  you, and 100,000 rows open at once.
+- **Find** by text or regex, in the whole table or one column, and show only the rows that match.
+- **Sort** by the real value: numbers as numbers, dates as dates. **Summary** shows what is in a column.
+- **Problems** in a CSV, such as a row with too many cells, are listed. Click one to jump to it.
+- **Excel**: sheets, dates, percentages and merged cells look as they do in Excel. Select a cell to see its formula.
+- **Copy as** CSV, JSON or Markdown, or **Save as new CSV…**. Select cells to copy only those.
+
+**See duplicates.** In the menu of a column, choose **Color same values**: each value that is there more than once
+gets its own color. Click one to mark them all and see how often it is there, and step through them with the
+arrows. **Show only duplicates** hides the rest, and **Find duplicate rows…** compares whole rows or the columns
+you choose.
+
+![Formatting a date column, with a preview](images/screenshot-format.png)
+
+**Format a column or a row.** Choose **Format as…** for dates and times (with a time zone), numbers, currencies, UUIDs,
+text, encoded values, or yes and no. The type is suggested and a preview shows the result. A value that does not
+fit stays as it is and is marked. If `03/04/2026` could be March or April, you are asked. This changes what you
+see and copy, never the file, and it is remembered for each file.
 
 ## PDF
 
@@ -112,7 +142,8 @@ and never opened for you.
 
 ## Private and safe
 
-File Deck has no network access and collects nothing. Scripts inside PDF and SVG files never run. It starts only
+File Deck has no network access and collects nothing. Scripts inside PDF and SVG files and
+macros in Excel files never run. It starts only
 when you open one of its views or use one of its commands.
 
 ## Keys in the PDF view
@@ -139,6 +170,7 @@ when you open one of its views or use one of its commands.
 | --- | --- | --- |
 | `fileDeck.images` | `true` | Open images in File Deck instead of the built-in preview. |
 | `fileDeck.pdf` | `true` | Open PDFs in File Deck. |
+| `fileDeck.excel` | `true` | Open Excel files in File Deck. |
 | `fileDeck.qrCodes` | `true` | Look for QR codes in images, SVGs and PDF pages. |
 | `fileDeck.background` | `checkered` | Background when a picture opens: `checkered`, `light` or `dark`. |
 | `fileDeck.compare.ignore` | `[]` | Fields to ignore when comparing JSON: names, paths or regexes. |
@@ -153,7 +185,10 @@ when you open one of its views or use one of its commands.
 - Comparing shows differences; it does not merge or edit the files.
 - QR codes only, not barcodes.
 - Values cannot be edited in the tree or table.
-- VS Code and Cursor do not send text files over 50 MB to extensions, so very large JSON files open as text only.
+- Excel: old `.xls` files and workbooks locked with a password cannot be opened. Cell colors, fonts, charts and
+  pictures are not shown. A formula shows the result that was saved in the file.
+- Changing a currency changes how the amount is written; nothing is converted.
+- VS Code and Cursor do not send text files over 50 MB to extensions, so very large JSON and CSV files open as text only.
 
 ## Install
 
@@ -175,5 +210,5 @@ Click **Watch**, then **Custom**, then **Releases** to hear about new versions.
 ## Licence
 
 Free to use; see [LICENSE](LICENSE). File Deck includes open source libraries, among them
-[PDF.js](https://github.com/mozilla/pdf.js), [SVGO](https://github.com/svg/svgo) and
+[PDF.js](https://github.com/mozilla/pdf.js), [fflate](https://github.com/101arrowz/fflate), [SVGO](https://github.com/svg/svgo) and
 [zxing-cpp](https://github.com/zxing-cpp/zxing-cpp); their licences are in `THIRD-PARTY-NOTICES.txt` in the package.
