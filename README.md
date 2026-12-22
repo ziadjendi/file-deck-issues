@@ -1,9 +1,9 @@
 <p align="center"><img src="images/icon.png" width="96" alt="File Deck icon"></p>
 
-# File Deck: SVG, JSON Diff, Images and QR Codes
+# File Deck: PDF, SVG, JSON Diff, Images and QR Codes
 
-Opens SVG, JSON and image files in a view that is useful for the file, and lets you act on it: clean an SVG,
-filter a large JSON file, compare two of them, read a QR code. Fast, offline, and no setup.
+Opens PDF, SVG, JSON and image files in a view that is useful for the file, and lets you act on it: search a PDF,
+clean an SVG, filter a large JSON file, compare two of them, read a QR code. Fast, offline, and no setup.
 
 This repository is the home of the extension: report problems, suggest ideas and ask questions here.
 The source code is not public at the moment.
@@ -15,11 +15,27 @@ The source code is not public at the moment.
 - **SVG and JSON** open the way they did before. Press **Cmd+Shift+V** (Ctrl+Shift+V on Windows and Linux),
   or **Open in File Deck** at the top right of the editor, to switch to File Deck. Press it again to go to the
   text. Cursor keeps this button in the **…** menu.
+- **PDFs** open in File Deck directly. To turn this off, set `fileDeck.pdf` to `false`.
 - **Images** (PNG, JPG, GIF, WebP, ICO, BMP) open in File Deck directly. The first time, the editor asks which
   image view to use: choose **Keep File Deck: Image**. To keep the built-in preview, turn off `fileDeck.images`.
 
 To open SVG or JSON in File Deck every time, right-click a file, choose **Open With…**, then **Configure
 default editor**.
+
+## PDF
+
+![A PDF with small pages at the side](images/screenshot-pdf.png)
+
+- **Read**: scroll through all pages, jump to a page, zoom, fit, rotate. Small pages and the table of contents are
+  at the side. Long documents open quickly, because only the pages on screen are drawn.
+- **Find** text in the whole document (Cmd+F or Ctrl+F), also when a word is split at the end of a line, and with
+  or without accents. **Aa** matches case, **W** finds whole words.
+- **Copy** selected text, the text of a page or of the whole document, or a page as PNG at 1x or 2x.
+- **QR codes** on a page: hover to read, click to copy.
+- **Links** to websites show the full address and ask before anything opens.
+- **Locked files** ask for the password in the view. It is not stored.
+- **Dark pages** is easier on the eyes at night. The file and copies stay as they are.
+- The page and zoom are kept when the window reloads, and the view follows when the file changes.
 
 ## SVG
 
@@ -96,8 +112,18 @@ and never opened for you.
 
 ## Private and safe
 
-File Deck has no network access and collects nothing. Scripts inside SVG files never run. It starts only
+File Deck has no network access and collects nothing. Scripts inside PDF and SVG files never run. It starts only
 when you open one of its views or use one of its commands.
+
+## Keys in the PDF view
+
+| Key | Does |
+| --- | --- |
+| Cmd/Ctrl + F, Enter, Shift + Enter | Find, next match, previous match |
+| `+` and `-`, or Cmd/Ctrl + scroll | Zoom |
+| `0`, `1` | Fit the width, actual size |
+| Left and right arrow, Home, End | Previous and next page, first page, end |
+| `R` | Rotate |
 
 ## Keys in the picture view
 
@@ -112,7 +138,8 @@ when you open one of its views or use one of its commands.
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `fileDeck.images` | `true` | Open images in File Deck instead of the built-in preview. |
-| `fileDeck.qrCodes` | `true` | Look for QR codes in images and SVGs. |
+| `fileDeck.pdf` | `true` | Open PDFs in File Deck. |
+| `fileDeck.qrCodes` | `true` | Look for QR codes in images, SVGs and PDF pages. |
 | `fileDeck.background` | `checkered` | Background when a picture opens: `checkered`, `light` or `dark`. |
 | `fileDeck.compare.ignore` | `[]` | Fields to ignore when comparing JSON: names, paths or regexes. |
 | `fileDeck.compare.ignorePresets` | `[]` | `timestamps` and `ids`: ignore dates and times, or UUIDs. |
@@ -121,6 +148,8 @@ when you open one of its views or use one of its commands.
 
 ## Limits
 
+- PDFs are for reading: forms cannot be filled in, and nothing can be signed or changed. A scanned page without
+  text cannot be searched.
 - Comparing shows differences; it does not merge or edit the files.
 - QR codes only, not barcodes.
 - Values cannot be edited in the tree or table.
@@ -146,5 +175,5 @@ Click **Watch**, then **Custom**, then **Releases** to hear about new versions.
 ## Licence
 
 Free to use; see [LICENSE](LICENSE). File Deck includes open source libraries, among them
-[SVGO](https://github.com/svg/svgo) and [zxing-cpp](https://github.com/zxing-cpp/zxing-cpp); their licences are
-in `THIRD-PARTY-NOTICES.txt` in the package.
+[PDF.js](https://github.com/mozilla/pdf.js), [SVGO](https://github.com/svg/svgo) and
+[zxing-cpp](https://github.com/zxing-cpp/zxing-cpp); their licences are in `THIRD-PARTY-NOTICES.txt` in the package.

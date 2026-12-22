@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0
+
+- PDFs open in File Deck: all pages in one scroll, small pages and table of contents at the side, zoom, fit, rotate
+  and dark pages.
+- Find in the whole PDF, with match case and whole words.
+- Copy text, or a page as PNG. QR codes on a page: hover to read, click to copy.
+- Links show their full address and ask first; scripts in a PDF never run; locked files ask for the password.
+- To keep PDFs out of File Deck, turn off `fileDeck.pdf`.
+- Needs VS Code 1.90 or newer.
+
 ## 0.2.0
 
 - Compare two JSON files by meaning: from the Explorer, or a file with another file, the clipboard or the last
