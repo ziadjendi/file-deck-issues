@@ -1,0 +1,23 @@
+name: Something went wrong
+description: A file that does not open, looks wrong, or gives a wrong result.
+labels: [bug]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of file
+      options: [SVG, JSON, Image, QR code]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+      description: If you can share the file, attach it. Please remove anything private first.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Editor and File Deck versions
+      placeholder: "Cursor 3.x, File Deck 0.1.0"

@@ -1,0 +1,106 @@
+<p align="center"><img src="images/icon.png" width="96" alt="File Deck icon"></p>
+
+# File Deck: SVG, JSON, Images and QR Codes
+
+Opens SVG, JSON and image files in a view that is useful for the file, and lets you act on it: clean an SVG,
+filter a large JSON file, read a QR code. Fast, offline, and no setup.
+
+This repository is the home of the extension: report problems, suggest ideas and ask questions here.
+The source code is not public at the moment.
+
+![A JSON file as a tree, with one key highlighted everywhere](images/screenshot-json.png)
+
+## How to open it
+
+- **SVG and JSON** open the way they did before. Press **Cmd+Shift+V** (Ctrl+Shift+V on Windows and Linux),
+  or **Open in File Deck** at the top right of the editor, to switch to File Deck. Press it again to go to the
+  text. Cursor keeps this button in the **…** menu.
+- **Images** (PNG, JPG, GIF, WebP, ICO, BMP) open in File Deck directly. The first time, the editor asks which
+  image view to use: choose **Keep File Deck: Image**. To keep the built-in preview, turn off `fileDeck.images`.
+
+To open SVG or JSON in File Deck every time, right-click a file, choose **Open With…**, then **Configure
+default editor**.
+
+## SVG
+
+![Cleaning an SVG, before and after side by side](images/screenshot-svg.png)
+
+- **Preview** with zoom and pan on a grid, light or dark background.
+- **Clean** makes the file smaller and shows before and after side by side. Nothing changes until you press
+  Apply, and undo works as usual. The `viewBox`, ids, title and description are kept.
+- **Problems**: broken XML, a missing `viewBox`, scripts, links to other sites, repeated ids and fixed colors.
+  Click one to jump to its line.
+- **Copy as** SVG, React component (TSX), data URI, or PNG at 1x, 2x or 3x.
+- **Clean SVGs in Folder…**, in the folder's right-click menu, lists every file with its saving. Only the ones
+  you leave ticked are written.
+
+## JSON
+
+Works with `.json`, `.jsonc`, `.jsonl`, `.ndjson`, `.geojson` and `.webmanifest`. The file itself is never changed.
+
+- **Tree** with item counts, **Table** for lists of objects (click a column to sort), and **Text**, formatted
+  and colored.
+- **Filter** by plain text or regex, on keys, values or both. The parents of each match stay visible. Enter
+  goes to the next match. A regex that takes too long is stopped, so the view never freezes.
+- **Click a key** to highlight the same key everywhere and see how often it is there.
+- **Copy** the path (`orders[0].status`), the value, or the whole subtree.
+- Numbers are shown exactly as written, even ones too long for JavaScript.
+- A file with a mistake shows the line and what is wrong, and a button that takes you there.
+
+## Images and QR codes
+
+![Hovering over a QR code shows its text](images/screenshot-qr.png)
+
+Zoom, pan, and see the dimensions, file size and whether the image is transparent. **Hover over a QR code** to
+read it, **click** to copy it. This works for many codes in one picture, and in SVGs. Links are shown in full
+and never opened for you.
+
+## Private and safe
+
+File Deck has no network access and collects nothing. Scripts inside SVG files never run. It starts only
+when you open one of its views or use one of its commands.
+
+## Keys in the picture view
+
+| Key | Does |
+| --- | --- |
+| `+` and `-`, or Cmd/Ctrl + scroll | Zoom |
+| `0`, `1` | Fit in the view, actual size |
+| Arrow keys, scroll, or drag | Move |
+
+## Settings
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `fileDeck.images` | `true` | Open images in File Deck instead of the built-in preview. |
+| `fileDeck.qrCodes` | `true` | Look for QR codes in images and SVGs. |
+| `fileDeck.background` | `checkered` | Background when a picture opens: `checkered`, `light` or `dark`. |
+
+## Limits
+
+- QR codes only, not barcodes.
+- Values cannot be edited in the tree or table.
+- VS Code and Cursor do not send text files over 50 MB to extensions, so very large JSON files open as text only.
+
+## Install
+
+- **Cursor**: Extensions panel, search for "File Deck", or see it on
+  [Open VSX](https://open-vsx.org/extension/ziadjendi/file-deck).
+- **VS Code**: Extensions panel, search for "File Deck", or see it on the
+  [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=ziadjendi.file-deck).
+
+See the [changelog](CHANGELOG.md) for what changed in each version.
+
+## Feedback
+
+- **Something wrong?** [Report it](../../issues/new?template=bug_report.yml).
+- **Have an idea?** [Suggest it](../../issues/new?template=feature_request.yml).
+- **A question?** [Ask in Discussions](../../discussions) or open an issue.
+
+Click **Watch**, then **Custom**, then **Releases** to hear about new versions.
+
+## Licence
+
+Free to use; see [LICENSE](LICENSE). File Deck includes open source libraries, among them
+[SVGO](https://github.com/svg/svgo) and [zxing-cpp](https://github.com/zxing-cpp/zxing-cpp); their licences are
+in `THIRD-PARTY-NOTICES.txt` in the package.

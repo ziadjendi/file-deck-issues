@@ -1,0 +1,10 @@
+name: Idea
+description: Suggest a new file type, action or setting.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+    validations:
+      required: true
