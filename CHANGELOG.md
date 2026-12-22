@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0
+
+- Check a JSON or MongoDB document against a type, query or mutation of a GraphQL schema: missing and null fields, wrong
+  types and enum values are listed with their line.
+- Add the missing fields with placeholders, and go from one to the next with Tab. One undo takes them out.
+- Mark fields that come from code or are stored as `_id`. The rules are saved with the project.
+- The JSON view opens documents copied from the MongoDB shell, with `ObjectId("…")` and `ISODate("…")`.
+
 ## 0.4.0
 
 - CSV, TSV and Excel files as a table: find by text or regex, sort, column summary, sheets, formulas, and a list of

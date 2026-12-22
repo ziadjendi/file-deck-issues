@@ -3,7 +3,7 @@
 # File Deck: CSV, Excel, PDF, SVG, JSON Diff and QR Codes
 
 Opens CSV, Excel, PDF, SVG, JSON and image files in a view that is useful for the file, and lets you act on it: find
-duplicates in a table, search a PDF, clean an SVG, filter a large JSON file, compare two of them, read a QR code.
+duplicates in a table, search a PDF, clean an SVG, filter a large JSON file, compare two of them, check one against a GraphQL schema, read a QR code.
 Fast, offline, and no setup.
 
 This repository is the home of the extension: report problems, suggest ideas and ask questions here.
@@ -82,7 +82,8 @@ see and copy, never the file, and it is remembered for each file.
 
 ## JSON
 
-Works with `.json`, `.jsonc`, `.jsonl`, `.ndjson`, `.geojson` and `.webmanifest`. The file itself is never changed.
+Works with `.json`, `.jsonc`, `.jsonl`, `.ndjson`, `.geojson` and `.webmanifest`, and with documents
+copied from the MongoDB shell. Viewing never changes the file.
 
 - **Tree** with item counts, **Table** for lists of objects (click a column to sort), and **Text**, formatted
   and colored.
@@ -92,6 +93,32 @@ Works with `.json`, `.jsonc`, `.jsonl`, `.ndjson`, `.geojson` and `.webmanifest`
 - **Copy** the path (`orders[0].status`), the value, or the whole subtree.
 - Numbers are shown exactly as written, even ones too long for JavaScript.
 - A file with a mistake shows the line and what is wrong, and a button that takes you there.
+
+## Check a document against GraphQL
+
+![A JSON document with its problems listed next to it](images/screenshot-graphql.png)
+
+Answers one question: does this document match a type in my GraphQL schema, and if not, what is missing or wrong?
+Useful before you put a document in a database that a query returns later.
+
+1. Press **Check against GraphQL…** in the JSON view, or right-click the file and choose **Check JSON against
+   GraphQL…**.
+2. Pick the schema, a file or a folder; the nearest is listed first. Then pick the type, or the query or mutation that
+   returns it. Types that look like your document come first. Both are remembered for the file.
+3. The document **matches**, or each problem is listed with its line: missing or null fields, wrong types, values
+   that are not in the enum, at any depth. Click one to go there. It checks again whenever you edit.
+4. Press **Add missing fields…** to see what will be added and put it in the file. Tab goes from one value to the
+   next, and one undo takes it all out. Values that File Deck filled in, such as `"<UUID>"`, `0` or `false`, stay on the
+   list until you change them or press **Keep it**.
+
+It reads JSON, JSON Lines, lists (every item is checked) and MongoDB documents, with `{ "$oid": … }` as well as
+`ObjectId("…")` and `ISODate("…")`.
+
+**Fields the document does not have to hold.** Press **Comes from code** for a field that is calculated or loaded
+separately, or **Stored as _id**. This is saved in the settings of the project, so a team can share it.
+
+**Types.** `UUID`, `Date`, `DateTime` and `JSON` are known. For your own scalar types, set a regex in
+`fileDeck.graphql.scalars`. Fields that are not in the type are hints, not problems.
 
 ## Compare two JSON files
 
@@ -177,12 +204,18 @@ when you open one of its views or use one of its commands.
 | `fileDeck.compare.ignorePresets` | `[]` | `timestamps` and `ids`: ignore dates and times, or UUIDs. |
 | `fileDeck.compare.treatAsEqual` | `[]` | `numberText`, `missingNull`, `letterCase`, `listOrder`. |
 | `fileDeck.compare.tolerance` | `0` | Numbers this close to each other count as equal. |
+| `fileDeck.graphql.fromCode` | `[]` | Fields that code fills in: `Book.isLate`, or `*.isLate` for every type. |
+| `fileDeck.graphql.storedAs` | `{}` | Fields with another name in the document: `{ "*.id": "_id" }`. |
+| `fileDeck.graphql.scalars` | `{}` | Regex for your own scalar types: `{ "Locale": "^[a-z]{2}$" }`. |
 
 ## Limits
 
 - PDFs are for reading: forms cannot be filled in, and nothing can be signed or changed. A scanned page without
   text cannot be searched.
 - Comparing shows differences; it does not merge or edit the files.
+- The GraphQL check knows what a schema knows: required, type, enum and list. It does not run queries, and does not
+  know lengths, ranges or what your code does to a document.
+- Documents in the style of the MongoDB shell cannot be compared, only viewed and checked.
 - QR codes only, not barcodes.
 - Values cannot be edited in the tree or table.
 - Excel: old `.xls` files and workbooks locked with a password cannot be opened. Cell colors, fonts, charts and
@@ -210,5 +243,6 @@ Click **Watch**, then **Custom**, then **Releases** to hear about new versions.
 ## Licence
 
 Free to use; see [LICENSE](LICENSE). File Deck includes open source libraries, among them
-[PDF.js](https://github.com/mozilla/pdf.js), [fflate](https://github.com/101arrowz/fflate), [SVGO](https://github.com/svg/svgo) and
+[PDF.js](https://github.com/mozilla/pdf.js), [fflate](https://github.com/101arrowz/fflate),
+[GraphQL.js](https://github.com/graphql/graphql-js), [SVGO](https://github.com/svg/svgo) and
 [zxing-cpp](https://github.com/zxing-cpp/zxing-cpp); their licences are in `THIRD-PARTY-NOTICES.txt` in the package.
