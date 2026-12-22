@@ -1,9 +1,9 @@
 <p align="center"><img src="images/icon.png" width="96" alt="File Deck icon"></p>
 
-# File Deck: SVG, JSON, Images and QR Codes
+# File Deck: SVG, JSON Diff, Images and QR Codes
 
 Opens SVG, JSON and image files in a view that is useful for the file, and lets you act on it: clean an SVG,
-filter a large JSON file, read a QR code. Fast, offline, and no setup.
+filter a large JSON file, compare two of them, read a QR code. Fast, offline, and no setup.
 
 This repository is the home of the extension: report problems, suggest ideas and ask questions here.
 The source code is not public at the moment.
@@ -47,6 +47,45 @@ Works with `.json`, `.jsonc`, `.jsonl`, `.ndjson`, `.geojson` and `.webmanifest`
 - Numbers are shown exactly as written, even ones too long for JavaScript.
 - A file with a mistake shows the line and what is wrong, and a button that takes you there.
 
+## Compare two JSON files
+
+![Two JSON files side by side, with only the differences shown and the rules open](images/screenshot-compare.png)
+
+Files are compared by meaning, not by line: spacing and the order of keys never count as a difference.
+
+Start it in one of these ways:
+
+- Select two JSON files in the Explorer, right-click, **Compare JSON in File Deck**.
+- Right-click one file, **Compare JSON with…**, or press **Compare…** in the JSON view: another file, the
+  clipboard, or the last Git commit.
+
+What you see:
+
+- **Differences only**: what is equal is folded into one line, such as "42 equal fields". Click it to open it.
+- **Side by side** or **Combined**. Each difference has a color and a sign: `~` changed, `+` added, `−` removed,
+  `↕` moved. In a text, the part that changed is marked.
+- The counts at the top filter by kind. **N** and **P** go to the next and previous difference.
+- **Copy** all differences as a Markdown table or as JSON Patch.
+
+**Ignore what does not matter.** Select a row and press **Ignore**: only this one, the same field in every list
+item, or this name everywhere. Under **Rules** you can also ignore dates and times or generated ids (UUIDs), or
+type a rule:
+
+| Rule | Ignores |
+| --- | --- |
+| `updatedAt`, `*At` | Every field with that name |
+| `orders[*].etag` | `etag` in every item of `orders` |
+| `**.meta` | `meta` at any depth, with everything in it |
+| `/^orders.*Id$/` | Paths that match the regex |
+
+Ignored differences are always counted, and one click shows them. Rules are saved in the settings of the
+project, so a team can share them.
+
+**Lists** are matched by `id`, `key` or `name` when each item has its own, so one new item is one difference.
+Without one, items are lined up around what stayed the same. You can choose another field, match by position, or
+ignore the order. Under **Rules** you can also accept `1` and `"1"`, a missing field and `null`, upper and lower
+case, or numbers that are close to each other.
+
 ## Images and QR codes
 
 ![Hovering over a QR code shows its text](images/screenshot-qr.png)
@@ -75,9 +114,14 @@ when you open one of its views or use one of its commands.
 | `fileDeck.images` | `true` | Open images in File Deck instead of the built-in preview. |
 | `fileDeck.qrCodes` | `true` | Look for QR codes in images and SVGs. |
 | `fileDeck.background` | `checkered` | Background when a picture opens: `checkered`, `light` or `dark`. |
+| `fileDeck.compare.ignore` | `[]` | Fields to ignore when comparing JSON: names, paths or regexes. |
+| `fileDeck.compare.ignorePresets` | `[]` | `timestamps` and `ids`: ignore dates and times, or UUIDs. |
+| `fileDeck.compare.treatAsEqual` | `[]` | `numberText`, `missingNull`, `letterCase`, `listOrder`. |
+| `fileDeck.compare.tolerance` | `0` | Numbers this close to each other count as equal. |
 
 ## Limits
 
+- Comparing shows differences; it does not merge or edit the files.
 - QR codes only, not barcodes.
 - Values cannot be edited in the tree or table.
 - VS Code and Cursor do not send text files over 50 MB to extensions, so very large JSON files open as text only.

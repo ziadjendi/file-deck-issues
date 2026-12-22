@@ -6,7 +6,7 @@ body:
     id: kind
     attributes:
       label: Kind of file
-      options: [SVG, JSON, Image, QR code]
+      options: [SVG, JSON, JSON compare, Image, QR code]
     validations:
       required: true
   - type: textarea
